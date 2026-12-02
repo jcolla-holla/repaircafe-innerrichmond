@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Foggy Fixers — A Repair Café in the Inner Richmond</title>
-<meta name="description" content="Foggy Fixers is a new, volunteer-run repair café coming to the Inner Richmond in San Francisco. Join the email list, sign up to volunteer, or follow along as we get started.">
+<title>Inner Richmond Repair Café</title>
+<meta name="description" content="Inner Richmond Repair Café is a new, volunteer-run repair café coming to the Inner Richmond in San Francisco. Join the email list, sign up to volunteer, or follow along as we get started.">
 <meta name="theme-color" content="#2E3F5C">
 <style>
   :root {
@@ -61,7 +61,7 @@
   }
 
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
@@ -98,9 +98,13 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1.4rem 1.5rem;
-    max-width: var(--max-width);
-    margin: 0 auto;
+    /* full-width bar; side padding keeps content aligned to --max-width */
+    padding: 1.4rem max(1.5rem, calc((100% - var(--max-width)) / 2 + 1.5rem));
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--canvas);
+    border-bottom: 1px solid var(--canvas-line);
   }
   .wordmark {
     display: flex;
@@ -133,6 +137,15 @@
     padding-bottom: 2px;
   }
   nav.nav a:hover { border-bottom-color: var(--thread); }
+  nav.nav a.nav-cta {
+    background: var(--thread);
+    color: #FBF7EC;
+    padding: 0.45rem 0.95rem;
+    border-radius: 3px;
+    border-bottom: none;
+    align-self: center;
+  }
+  nav.nav a.nav-cta:hover { background: var(--thread-bright); }
   .nav-toggle { display: none; }
   .nav-toggle-btn {
     display: none;
@@ -161,6 +174,7 @@
       z-index: 10;
     }
     nav.nav.open { display: flex; }
+    nav.nav a.nav-cta { align-self: flex-start; }
   }
 
   /* ---------- seam divider ---------- */
@@ -184,12 +198,11 @@
     margin: 0 0 1rem;
     letter-spacing: -0.01em;
     text-wrap: balance;
-    max-width: 16ch;
   }
   .hero p.lede {
     font-size: 1.15rem;
     color: var(--ink-soft);
-    max-width: 38ch;
+    max-width: none;
     margin: 0 0 1.8rem;
   }
   .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; }
@@ -354,23 +367,22 @@
 
 <header class="site-header">
   <a href="#top" class="wordmark">
-    <span class="big">Foggy Fixers</span>
-    <span class="small">A repair café in the Inner Richmond</span>
+    <span class="big">Inner Richmond Repair Café</span>
   </a>
   <button class="nav-toggle-btn" id="navToggleBtn" aria-expanded="false" aria-controls="siteNav">Menu</button>
   <nav class="nav" id="siteNav">
     <a href="#info">What is a Repair Café?</a>
-    <a href="#what-we-fix">What to bring</a>
     <a href="#how-it-works">How it works</a>
-    <a href="#get-involved">Get involved</a>
+    <a href="#what-we-fix">What to bring</a>
+    <a href="#get-involved" class="nav-cta">Get involved</a>
   </nav>
 </header>
 
 <main>
   <section class="hero" id="top">
     <div>
-      <h1>Foggy Fixers</h1>
-      <p class="lede">We're building a new repair café for the Inner Richmond — neighbors fixing neighbors' things, for free. We haven't opened yet, but we're gathering the people to make it happen.</p>
+      <h1>Inner Richmond Repair Café</h1>
+      <p class="lede">We're building a new repair café for the Inner Richmond — neighbors fixing neighbors' things, for free. We haven't opened yet, but we're gathering the people to make it happen in 2027.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary btn-lg" href="https://docs.google.com/forms/d/e/1FAIpQLSdho4G63uunNslRkxPnaz2EfZA169cWKOgySk1D4bo1v9yddw/viewform" target="_blank" rel="noopener">Become a volunteer</a>
         <a class="btn btn-outline btn-lg" href="https://docs.google.com/forms/d/e/1FAIpQLScKUxadjk_ba9VoDQtw2KVjq-eirUH1IN3A0lX2PSzU_OpkGQ/viewform" target="_blank" rel="noopener">Join the email list</a>
@@ -384,41 +396,7 @@
     <h2>What is a repair café?</h2>
     <p>A repair café is a free, recurring meet-up where people bring in broken belongings — lamps, chairs, jeans, blenders, toys — and skilled neighbors help fix them, side by side. It's run entirely by volunteers, free to attend, and powered by people who'd rather fix something than throw it away.</p>
     <p>We're starting one for the Inner Richmond: a volunteer-run, neighbor-to-neighbor project to keep our belongings working, share knowledge and skills, and spend a weekend day fixing something together instead of replacing it.</p>
-    <p>Foggy Fixers is a volunteer-run repair café inspired by <a href="https://repaircafesf.org/">Repair Café SF</a> and <a href="https://sfmissionrepaircafe.com/">Mission Repair Café</a>.  We aim to bring the <a href="https://www.repaircafe.org/en/">repair café movement</a> to another corner of the city.</p>
-  </section>
-
-  <div class="seam"></div>
-
-  <section id="what-we-fix">
-    <h2>What can I bring?</h2>
-    <p>Anything broken in these categories that you can carry is welcome, and has a good chance of getting repaired:</p>
-    <div class="tag-board">
-      <span class="tag">Electrical &amp; electronic appliances</span>
-      <span class="tag">Clean clothing</span>
-      <span class="tag">Furniture</span>
-      <span class="tag">Housewares</span>
-      <span class="tag">Toys</span>
-    </div>
-    <p>Please read the <!-- TODO: link to house rules / waiver document --><a href="#" id="houseRulesLink">house rules and waiver</a> before you come — they cover a few important things about how the day works.</p>
-
-    <h2 class="subhead">What we can't repair</h2>
-    <p>Some things are out of scope, either because they're better handled elsewhere or because they're unsafe or impractical for us to take on:</p>
-    <ul class="no-fix">
-      <li>Items still under warranty</li>
-      <li>Bicycles — many SF bike shops can help, and the SF Public Library runs a rotating bike repair clinic at branch libraries</li>
-      <li>Microwaves</li>
-      <li>Mobile phones — though we're happy to give advice on use</li>
-      <li>Earphones / earbuds</li>
-      <li>Cameras — though we might have some advice</li>
-      <li>Watches</li>
-      <li>Sewing alterations to clothes or curtains</li>
-      <li>Zips — usually too time-consuming</li>
-      <li>Leather stitching — needs an industrial sewing machine</li>
-      <li>Petrol-driven products</li>
-      <li>3-phase power tools</li>
-      <li>Anything that could be hazardous to our repairers, such as items known to contain asbestos</li>
-      <li>Many toasters, which often can't be repaired</li>
-    </ul>
+    <p>We are volunteer-run and inspired by <a href="https://repaircafésf.org/">Repair Café SF</a> and <a href="https://sfmissionrepaircafé.com/">Mission Repair Café</a>.  We aim to bring the <a href="https://www.repaircafé.org/en/">repair café movement</a> to another corner of the city.</p>
   </section>
 
   <div class="seam"></div>
@@ -430,7 +408,7 @@
         <span class="step-num">1</span>
         <div>
           <h3>Bring your broken item</h3>
-          <p>Participants bring in items that are broken or not working, fill out a short form, and sign a waiver. Check the list above for what we can and can't repair.</p>
+          <p>Participants bring in items that are broken or not working, fill out a short (paper) form, and sign a waiver. Check the list below for what we can and can't repair.</p>
         </div>
       </li>
       <li>
@@ -462,13 +440,48 @@
 
   <div class="seam"></div>
 
+  <section id="what-we-fix">
+    <h2>What can I bring?</h2>
+    <p>Anything broken in these categories that you can carry is welcome, and has a good chance of getting repaired:</p>
+    <div class="tag-board">
+      <span class="tag">Electrical &amp; electronic appliances</span>
+      <span class="tag">Clean clothing</span>
+      <span class="tag">Furniture</span>
+      <span class="tag">Housewares</span>
+      <span class="tag">Toys</span>
+    </div>
+    <!-- <p>Please read the TODO: link to house rules / waiver document<a href="#" id="houseRulesLink">house rules and waiver</a> before you come — they cover a few important things about how the day works.</p> -->
+
+    <h2 class="subhead">What we can't repair</h2>
+    <p>Some things are out of scope, either because they're better handled elsewhere or because they're unsafe or impractical for us to take on:</p>
+    <p>We aim to spend no more than 30 minutes repairing one item.  We will try our best but no guarantees we will fix it!</p>
+    <ul class="no-fix">
+      <li>Items still under warranty</li>
+      <li>Bicycles — many SF bike shops can help, and the SF Public Library runs a rotating bike repair clinic at branch libraries</li>
+      <li>Microwaves</li>
+      <li>Mobile phones — though we're happy to give advice on use</li>
+      <li>Earphones / earbuds</li>
+      <li>Cameras — though we might have some advice</li>
+      <li>Watches</li>
+      <li>Tailoring repairs for clothes</li>
+      <li>Zips — usually too time-consuming</li>
+      <li>Leather stitching — needs an industrial sewing machine</li>
+      <li>Petrol-driven products</li>
+      <li>3-phase power tools</li>
+      <li>Anything that could be hazardous to our repairers, such as items known to contain asbestos</li>
+      <li>Many toasters, which often can't be repaired</li>
+    </ul>
+  </section>
+
+  <div class="seam"></div>
+
   <section id="get-involved">
     <h2>Help us open the doors</h2>
     <p>We're pre-launch: no venue or date yet. These three things are how a first event actually happens.</p>
     <div class="patches">
       <div class="patch">
         <h3>Fix things with us</h3>
-        <p>Sewists, woodworkers, tinkerers, small-appliance fixers, patient explainers — if you can fix, or want to learn by doing, we want you.</p>
+        <p>Sewists, tinkerers, small-appliance fixers, patient explainers — if you can fix, or want to learn by doing, we want you.</p>
         <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdho4G63uunNslRkxPnaz2EfZA169cWKOgySk1D4bo1v9yddw/viewform" target="_blank" rel="noopener" id="volunteerLink">Sign up to volunteer</a>
       </div>
       <div class="patch">
@@ -479,7 +492,6 @@
       <div class="patch">
         <h3>Follow along</h3>
         <p>We're just getting started on Instagram too — follow now and watch it fill up.</p>
-        <!-- TODO: replace with actual @handle once the account is created -->
         <a class="btn btn-primary" href="https://instagram.com/" target="_blank" rel="noopener">Follow us</a>
       </div>
     </div>
@@ -488,11 +500,13 @@
 
 <footer>
   <div class="wrap">
-    <p class="legal">© 2026 Foggy Fixers.</p>
+    <p class="legal">© <span id="year">2026</span> Inner Richmond Repair Café.</p>
+    <p>A Friendly, Neighborhood Anarchist Commune</p>
   </div>
 </footer>
 
 <script>
+  document.getElementById('year').textContent = new Date().getFullYear();
   var navBtn = document.getElementById('navToggleBtn');
   var nav = document.getElementById('siteNav');
   navBtn.addEventListener('click', function () {
