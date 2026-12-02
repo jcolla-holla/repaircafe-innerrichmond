@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About | Inner Richmond Repair Café</title>
+<meta name="description" content="Meet Jesse and Kyra, the neighbors organizing the Inner Richmond Repair Café in San Francisco.">
+<meta name="theme-color" content="#2E3F5C">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a href="index.html" class="wordmark">
+    <span class="big">Inner Richmond Repair Café</span>
+  </a>
+  <button class="nav-toggle-btn" id="navToggleBtn" aria-expanded="false" aria-controls="siteNav">Menu</button>
+  <nav class="nav" id="siteNav">
+    <a href="index.html#info">What is a Repair Café?</a>
+    <a href="index.html#how-it-works">How it works</a>
+    <a href="about.html" aria-current="page">About us</a>
+    <a href="index.html#get-involved" class="nav-cta">Get involved</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <h1>About us</h1>
+      <p class="lede">The Inner Richmond Repair Café is organized by two neighbors:</p>
+    </div>
+  </section>
+
+  <div class="seam"></div>
+
+  <section id="organizers">
+    <h2>The organizers</h2>
+    <div class="patches">
+      <div class="patch">
+        <div class="avatar" data-initial="J">
+          <img src="images/jesse.jpg" alt="Photo of Jesse" width="120" height="120" loading="lazy" onerror="this.remove()">
+        </div>
+        <h3>Jesse</h3>
+        <p>Jesse is a bay area native and has lived in San Francisco for 6 years. After learning about other repair cafés around San Francisco, Jesse wanted to bring one closer to home -- somewhere neighbors could meet, learn from each other, and keep good things out of the landfill.</p>
+        <p>Favorite Richmond eatery: <a href="https://maps.app.goo.gl/PoBqpAwKtbtD8EYj6">Wing Lee Bakery</a></p>
+      </div>
+      <div class="patch">
+        <div class="avatar" data-initial="K">
+          <img src="images/kyra.jpg" alt="Photo of Kyra" width="120" height="120" loading="lazy" onerror="this.remove()">
+        </div>
+        <h3>Kyra</h3>
+        <p>xxxxxxxxxxx placeholder content xxxxxxxxxxx</p>
+        <p>Favorite Richmond eatery: <a href="">some place</a></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="seam"></div>
+
+  <section>
+    <h2>Want to help?</h2>
+    <p>We're looking for fixers, greeters and anyone who can help us find a space. Every first event starts with a few people saying yes.</p>
+    <div class="hero-ctas" style="margin-top: 1.4rem;">
+      <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdho4G63uunNslRkxPnaz2EfZA169cWKOgySk1D4bo1v9yddw/viewform" target="_blank" rel="noopener">Become a volunteer</a>
+      <a class="btn btn-outline" href="https://docs.google.com/forms/d/e/1FAIpQLScKUxadjk_ba9VoDQtw2KVjq-eirUH1IN3A0lX2PSzU_OpkGQ/viewform" target="_blank" rel="noopener">Join the email list</a>
+    </div>
+  </section>
+
+  <div class="seam"></div>
+
+  <section id="contact">
+    <h2>Contact us</h2>
+    <p>Questions, ideas, a space we could use, or just want to say hi? Reach out anytime:</p>
+    <p class="contact-email"><a href="mailto:repaircafe.innerrichmondsf@gmail.com">repaircafe.innerrichmondsf@gmail.com</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="legal">© <span id="year">2026</span> Inner Richmond Repair Café.</p>
+    <p>A Friendly, Neighborhood Anarchist Commune</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var navBtn = document.getElementById('navToggleBtn');
+  var nav = document.getElementById('siteNav');
+  navBtn.addEventListener('click', function () {
+    var isOpen = nav.classList.toggle('open');
+    navBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  nav.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      nav.classList.remove('open');
+      navBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
+
+</body>
+</html>
