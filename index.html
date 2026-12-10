@@ -12,7 +12,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Inner Richmond Repair Café</title>
 <meta name="description" content="Inner Richmond Repair Café is a new, volunteer-run repair café coming to the Inner Richmond in San Francisco. Join the email list, sign up to volunteer, or follow along as we get started.">
-<meta name="theme-color" content="#2E3F5C">
+<meta name="theme-color" content="#FFCAB9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Schoolbell&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -23,7 +26,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <header class="site-header">
   <a href="#top" class="wordmark">
-    <span class="big">Inner Richmond Repair Café</span>
+    <span class="big"><span class="wm-a">Inner Richmond</span> <span class="wm-b">Repair Café</span></span>
   </a>
   <button class="nav-toggle-btn" id="navToggleBtn" aria-expanded="false" aria-controls="siteNav">Menu</button>
   <nav class="nav" id="siteNav">
@@ -35,21 +38,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </header>
 
 <main>
-  <section class="hero" id="top">
-    <div>
-      <h1>Inner Richmond Repair Café</h1>
+  <section class="hero hero-home" id="top">
+    <img class="decor decor-sewing" src="images/illustrations/sewing-machine.png" alt="" width="357" height="262">
+    <div class="hero-patch pinked">
+      <h1><span class="wm-a">Inner Richmond</span> <span class="wm-b">Repair Café</span></h1>
       <p class="lede">We're building a new repair café for the Inner Richmond — neighbors fixing neighbors' things, for free. We haven't opened yet, but we're gathering the people to make it happen in 2027.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary btn-lg" href="https://docs.google.com/forms/d/e/1FAIpQLSdho4G63uunNslRkxPnaz2EfZA169cWKOgySk1D4bo1v9yddw/viewform" target="_blank" rel="noopener">Become a volunteer</a>
         <a class="btn btn-outline btn-lg" href="https://docs.google.com/forms/d/e/1FAIpQLScKUxadjk_ba9VoDQtw2KVjq-eirUH1IN3A0lX2PSzU_OpkGQ/viewform" target="_blank" rel="noopener">Join the email list</a>
       </div>
     </div>
+    <img class="hero-clip" src="images/illustrations/flower-clip.png" alt="" width="102" height="109">
+    <img class="decor decor-wrench" src="images/illustrations/wrench.png" alt="" width="261" height="297">
   </section>
 
   <div class="seam"></div>
 
   <section id="info">
-    <h2>What is a repair café?</h2>
+    <h2 class="burst">What is a repair café?</h2>
     <p>A repair café is a free, recurring meet-up where people bring in broken belongings — lamps, chairs, jeans, blenders, toys — and skilled neighbors help fix them, side by side. It's run entirely by volunteers, free to attend, and powered by people who'd rather fix something than throw it away.</p>
     <p>We're starting one for the Inner Richmond: a volunteer-run, neighbor-to-neighbor project to keep our belongings working, share knowledge and skills, and spend a weekend day fixing something together instead of replacing it.</p>
     <p>We are volunteer-run and inspired by <a href="https://repaircafesf.org/">Repair Café SF</a> and <a href="https://sfmissionrepaircafe.com/">Mission Repair Café</a>.  We aim to bring the <a href="https://www.repaircafe.org/en/">repair café movement</a> to another corner of the city.</p>
@@ -100,11 +106,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h2>What can I bring?</h2>
     <p>Anything broken in these categories that you can carry is welcome, and has a good chance of getting repaired:</p>
     <div class="tag-board">
-      <span class="tag">Electrical &amp; electronic appliances</span>
-      <span class="tag">Clean clothing</span>
-      <span class="tag">Furniture</span>
-      <span class="tag">Housewares</span>
-      <span class="tag">Toys</span>
+      <span class="tag pinked">Electrical &amp; electronic appliances</span>
+      <span class="tag pinked">Clean clothing</span>
+      <span class="tag pinked">Furniture</span>
+      <span class="tag pinked">Housewares</span>
+      <span class="tag pinked">Toys</span>
     </div>
     <!-- <p>Please read the TODO: link to house rules / waiver document<a href="#" id="houseRulesLink">house rules and waiver</a> before you come — they cover a few important things about how the day works.</p> -->
 
@@ -132,20 +138,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="seam"></div>
 
   <section id="get-involved">
+    <img class="decor-fixer" src="images/illustrations/fixer.png" alt="" width="482" height="426">
     <h2>Help us open the doors!</h2>
     <p>We're pre-launch: no venue or date yet. Get involved by volunteering or following us:</p>
+    <div class="clear"></div>
     <div class="patches">
-      <div class="patch">
+      <div class="patch pinked">
         <h3>Fix things with us</h3>
         <p>Sewists, tinkerers, small-appliance fixers, patient explainers — if you can fix, or want to learn by doing, we want you.</p>
         <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdho4G63uunNslRkxPnaz2EfZA169cWKOgySk1D4bo1v9yddw/viewform" target="_blank" rel="noopener" id="volunteerLink">Sign up to volunteer</a>
       </div>
-      <div class="patch">
+      <div class="patch pinked">
         <h3>Hear about our first event</h3>
         <p>One email when we lock in a date and location. No newsletter flood.</p>
         <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLScKUxadjk_ba9VoDQtw2KVjq-eirUH1IN3A0lX2PSzU_OpkGQ/viewform" target="_blank" rel="noopener">Join the email list</a>
       </div>
-      <div class="patch">
+      <div class="patch pinked">
         <h3>Follow us on Instagram</h3>
         <p>Find us at <a href="https://www.instagram.com/repaircafe.innerrichmondsf/" target="_blank" rel="noopener">@repaircafe.innerrichmondsf</a> — follow today for updates.</p>
         <a class="btn btn-primary" href="https://www.instagram.com/repaircafe.innerrichmondsf/" target="_blank" rel="noopener">Follow us on Instagram</a>
