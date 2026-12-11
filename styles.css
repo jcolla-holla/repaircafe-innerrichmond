@@ -428,6 +428,35 @@ h2.burst::after { transform: scaleX(-1) rotate(12deg); }
 }
 
 /* ---------- footer ---------- */
+/* FAQ: expandable drawers */
+.faq { display: flex; flex-direction: column; gap: 0.8rem; max-width: 760px; }
+.faq details {
+  background: var(--blush-soft);
+  border: 2px solid var(--blush);
+  border-radius: 14px;
+}
+.faq summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1rem 1.2rem;
+  font-weight: 700; font-size: 1.05rem; color: var(--ink);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+";
+  flex: none;
+  width: 1.8rem; height: 1.8rem; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--olive); color: var(--cream);
+  font-size: 1.3rem; line-height: 1;
+  transition: transform 0.2s ease;
+}
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq summary:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; border-radius: 12px; }
+.faq-answer { padding: 0 1.2rem 1.1rem; }
+.faq-answer p { margin: 0; color: var(--ink); }
+
 footer {
   background: var(--olive);
   color: var(--cream);
